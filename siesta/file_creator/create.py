@@ -1,6 +1,5 @@
 from . import writer as wt
-from siesta.tools import chemical, path_finder as pf, phonopy as ph, input_info as ii
-import shlex
+from siesta.tools import chemical, path_finder as pf
  
 def Create(args,dir,path_psml):
     """ This function organize others functions that write the information blocks belonging to the FDF file"""
@@ -35,49 +34,8 @@ def Create(args,dir,path_psml):
 
         if args.elements is not None:
             
-            chemical.psml_find(fdf_file = args.label + ".fdf", dir = dir, path_psml = path_psml)  
+            chemical.Psml_find(fdf_file = args.label + ".fdf", dir = dir, path_psml = path_psml)  
 
     return
 
-def Create_Phonon(args):
-    """ This function construct the "header.fdf" file, necessary for phonon calculations"""
 
-    fdf_file = "header.fdf"
-
-    with open(fdf_file, 'w') as f:
-   
-        f.write(wt.Write_Header(args)+"\n"+"\n")     
-
-    parser = ph.get_parser()
-    parser.print_help()      
-
-    while True:
-
-        linha = input("\nChoose the arguments: ")
-        
-        try:
-            
-            ph_args = parser.parse_args(shlex.split(linha))
-            break
-        
-        except SystemExit:
-            
-            print("\nERROR.")         
-
-    chemical.Pos_elements2(args)
-
-    var_num, var_elements = ii.get_XSF(args)
-
-    if ph_args.dimension == 2:
-
-        var_num = var_num * ph_args.replication * ph_args.replication 
-
-    elif ph_args.dimension == 3:
-
-        var_num = var_num * ph_args.replication * ph_args.replication * ph_args.replication
-
-    ii.add_nums("header", var_num, var_elements)
-    
-    ph.Phonopy(args, ph_args)
-
-    return

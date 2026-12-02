@@ -1,6 +1,6 @@
 import shlex
 import os
-from siesta import create, options as opt, k_point, neb, path_finder as pf, input_info as ii, chemical
+from siesta import create, options as opt, k_point, neb, path_finder as pf, Output_info as oi, chemical
 
 path_psml = os.path.join(os.path.dirname(__file__), "siesta", "Siesta_Standart_psml", "Scalar_Relativistic")
 
@@ -46,15 +46,15 @@ if programa == "1":
             if os.path.exists("pos.dat"):
                 os.remove("pos.dat")
 
-            var_num, var_elements = ii.get_XSF(args)
+            var_num, var_elements = oi.get_XSF(args)
 
             if os.path.exists("vec.dat") and os.path.exists("pos.dat"):
-                ii.check_right_hand(args)
-                ii.add_vec(args.label)
-                ii.add_pos(args.label)
+                oi.check_right_hand(args)
+                oi.add_vec(args.label)
+                oi.add_pos(args.label)
 
             if args.num_atoms or args.elements is None:
-                ii.add_nums(args.label, var_num, var_elements)
+                oi.add_nums(args.label, var_num, var_elements)
                 chemical.Pos_elements(args)
                 chemical.psml_find(f"{args.label}.fdf", os.getcwd(),path_psml)
 

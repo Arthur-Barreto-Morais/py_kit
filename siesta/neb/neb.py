@@ -1,5 +1,3 @@
-from siesta.tools  import chemical
-from . import my_calc
 import os 
 import shutil
 import argparse as arg
@@ -7,18 +5,21 @@ from ase.io import read as ase_read, write as ase_write
 from ase.mep import NEB, DyNEB
 from ase.optimize import BFGS
 
-def neb_code(args, path_psml):
+from siesta.tools  import chemical
+from . import my_calc
+
+def Neb_code(args, path_psml):
 
     Images, neb_file = Create_Images(args)
 
     Create_dir(args, Images)
 
     for i in range(args.num_images):
-        chemical.psml_find(fdf_file=args.label + ".fdf", dir=os.path.join("neb", f"image_{i}"), path_psml=path_psml)
+        chemical.Psml_find(fdf_file=args.label + ".fdf", dir=os.path.join("neb", f"image_{i}"), path_psml=path_psml)
 
-    Images = run_calc(args, Images)
+    Images = Run_calc(args, Images)
 
-    Images = neb_run(Images, neb_file)
+    Images = Neb_run(Images, neb_file)
 
     Dy_Images = Dy_run(args, Images)
 
@@ -27,7 +28,7 @@ def neb_code(args, path_psml):
     
     return
 
-def get_parser():
+def Get_parser():
     parser = arg.ArgumentParser(prog = "NEB_Code", formatter_class = arg.RawDescriptionHelpFormatter, description = "Program used for NEB calculations", epilog= """Some Examples: """)
     parser = arg.ArgumentParser()
     parser.add_argument("-l", dest = "label", type = str, required = True, help = "Label of file")
@@ -78,11 +79,11 @@ def Create_dir(args, Images):
         os.makedirs(dir_neb, exist_ok = True)
         shutil.copy(args.label + ".fdf", dir_neb)
         
-        file_adjust(args.label + ".fdf", dir_neb)
+        File_adjust(args.label + ".fdf", dir_neb)
 
     return
 
-def file_adjust(fdf_file, dir_neb):
+def File_adjust(fdf_file, dir_neb):
     new_fdf_file = os.path.join(dir_neb,fdf_file)
     in_block = False
 
@@ -117,7 +118,7 @@ def file_adjust(fdf_file, dir_neb):
     
     return
 
-def run_calc(args, Images):
+def Run_calc(args, Images):
     command_run = ["/usr/bin/mpirun", "-np", str(args.n_proc), "/home/usr/bin/siesta-5.0.0/MPICH2/bin/siesta"]
     for i,image in enumerate(Images):
         dir_neb = os.path.join("neb",f'image_{i}')
@@ -126,7 +127,7 @@ def run_calc(args, Images):
     
     return Images
 
-def neb_run(Images, neb_file):
+def Neb_run(Images, neb_file):
     for file in ['neb_final.traj', 'neb.log', 'neb_relax.traj']:
         if os.path.exists(file):
             os.remove(file)
