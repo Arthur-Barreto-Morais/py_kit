@@ -29,10 +29,10 @@ def Create_Phonon(args):
             
             print("\nERROR.")         
 
+    Pho_elements(args)
+
     var_num, var_elements = oi.Get_XSF(args)
 
-    Pho_elements(args)
-    
     if ph_args.dimension == 2:
 
         var_num = var_num * ph_args.replication * ph_args.replication 
