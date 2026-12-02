@@ -31,7 +31,7 @@ def Create_Phonon(args):
 
     Pho_elements(args)
 
-    var_num, var_elements = oi.get_XSF(args)
+    var_num, var_elements = oi.Get_XSF(args)
 
     if ph_args.dimension == 2:
 
@@ -41,7 +41,7 @@ def Create_Phonon(args):
 
         var_num = var_num * ph_args.replication * ph_args.replication * ph_args.replication
 
-    oi.add_nums("header", var_num, var_elements)
+    oi.Add_nums("header", var_num, var_elements)
     
     ph.Phonopy(args, ph_args)
 
