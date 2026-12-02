@@ -10,7 +10,7 @@ def get_parser():
         -l label -t opt -s -k 10
     
     2: Run bands calculation with GrimmeD3(BJ), MeshCutoff equal to 900 Ry and Slab Dipole Correction:
-        -l label -t bands -d3 -dc -mesh 900
+        -l label -t bnd -d3 -dc -mesh 900
 
     3:
         -l label -t
@@ -32,7 +32,7 @@ def get_parser():
     required = parser.add_argument_group("Required Configurations")
 
     required.add_argument("-l", dest = "label", type = str, required = True, metavar = "LABEL", help = "Label of file")
-    required.add_argument("-t", dest = "type", type = str, required = True, metavar = "TYPE", choices = ["opt","bands","pho","dm"], help = "Some Pattern Configurations [opt, bands, pho (phonons), dm (dynamic)]")
+    required.add_argument("-t", dest = "type", type = str, required = True, metavar = "TYPE", choices = ["opt","bnd","pho","dm"], help = "Some Pattern Configurations [opt, bnd, pho (phonons), dm (dynamic)]")
 
     input = parser.add_argument_group("Important Configurations")
 

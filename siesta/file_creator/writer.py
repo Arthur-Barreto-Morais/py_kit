@@ -46,7 +46,7 @@ AtomicCoordinatesFormat {"Fractional" if args.Fin == "F" else "Ang"}
 AtomCoorFormatOut {"Fractional" if args.Fout == "F" else "Ang"}
 
 #Type of movement for the unitary cell: True (Cell can move), False (Cell is fixed)
-MD.VariableCell {"False" if args.type == "bands" or args.type == "dm" or args.cell_fixed == False else "True"}
+MD.VariableCell {"False" if args.type == "bnd" or args.type == "dm" or args.cell_fixed == False else "True"}
 
 #Constrain atoms or/and cell-vectors:
 %block Geometry.Constraints
@@ -180,7 +180,7 @@ MD.NoseMass 100 Ry*fs**2"""
 MD.TypeOfRun {args.run_type}
 
 #Max atomic optimization step
-MD.Steps {args.steps if args.type != "bands" and args.type != "pho" else 0}
+MD.Steps {args.steps if args.type != "bnd" and args.type != "pho" else 0}
 
 #Max atomic displacements in an optimization step
 MD.MaxDispl 0.1 Ang
@@ -252,18 +252,18 @@ WriteOrbMom False
 Write.DM True
 
 #Write the Hamiltonian and Overlap Matrices (HS), {args.label}.HSX file - Must be true for Bands and DOS calculations?
-SaveHS {"True" if args.type == "bands" else "False"}
+SaveHS {"True" if args.type == "bnd" else "False"}
 
 #--------------Eigenvalues, Bands and Wavefunctions--------------#
 
 #Write the Hamiltonian bands eigenvalues, {args.label}.bands file - Must be true for Bands calculations
-WriteBands {"True" if args.type == "bands" else "False"}
+WriteBands {"True" if args.type == "bnd" else "False"}
 
 #Write the Hamiltonian eigenvalues, {args.label}.EIG file - Must be true for DOS accounts calculations
-WriteEigenvalues {"True" if args.type == "bands" else "False"}
+WriteEigenvalues {"True" if args.type == "bnd" else "False"}
 
 #Write the Wavefunctions, {args.label}.WFSX file
-WriteWaveFunctions {"True" if args.type == "bands" else "False"}
+WriteWaveFunctions {"True" if args.type == "bnd" else "False"}
 
 #Write the Kpoints related to the calculation in the output file.
 WriteKpoints false

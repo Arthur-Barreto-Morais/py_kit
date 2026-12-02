@@ -15,7 +15,7 @@ def Create(args,dir,path_psml):
 
         f.write(wt.Structural_Info(args)+"\n"+"\n")
 
-        if args.type == "bands":
+        if args.type == "bnd":
 
             args.info = False
             path_block = pf.run(args)
