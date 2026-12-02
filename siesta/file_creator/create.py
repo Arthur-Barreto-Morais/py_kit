@@ -1,5 +1,6 @@
 from . import writer as wt
-from siesta.tools import chemical, path_finder as pf
+from siesta.tools import chemical
+from siesta.path_finder import path_finder as pf
  
 def Create(args,dir,path_psml):
     """ This function organize others functions that write the information blocks belonging to the FDF file"""
