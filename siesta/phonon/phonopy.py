@@ -94,7 +94,7 @@ def Pos_run(args,ph_args):
     args.info = False
     aux = args.label
     args.label = args.label + "_sym"
-    bands_block = pf.run(args)
+    bands_block = pf.Run(args)
     args.label = aux
     lines = bands_block.strip().split("\n")
 
