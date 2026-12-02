@@ -1,1 +1,2 @@
-from . import sym_finder
+from . import sym
+

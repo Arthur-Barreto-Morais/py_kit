@@ -13,7 +13,6 @@ Dependências: ase, spglib   (pip install ase spglib)
 """
 import argparse
 import sys
-
 import numpy as np
 import spglib
 from ase.io import read

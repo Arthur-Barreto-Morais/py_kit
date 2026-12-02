@@ -1,5 +1,5 @@
 from siesta.file_creator import writer as wt
-from siesta.tools import Obtain_info as oi
+from siesta.tools import obtain_info as oi
 from . import phonopy as ph
 import shlex
 import periodictable as pt
@@ -13,7 +13,7 @@ def Create_Phonon(args):
    
         f.write(wt.Write_Header(args)+"\n"+"\n")     
 
-    parser = ph.get_parser()
+    parser = ph.Get_parser()
     parser.print_help()      
 
     while True:

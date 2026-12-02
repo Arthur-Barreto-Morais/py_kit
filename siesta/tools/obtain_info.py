@@ -1,6 +1,6 @@
 import periodictable as pt
 
-def get_XSF(args):
+def Get_XSF(args):
     """Gets and organize the information of .XSF file. Additionally, also write the atomic position ("pos.dat") and lattice vectors ("vec.dat") files"""
 
     with open(f"{args.label}.XSF", 'r') as f:
@@ -35,7 +35,7 @@ def get_XSF(args):
 
     return int(num_atom), int(len(elements))
 
-def add_vec(label):
+def Add_vec(label):
     """Add the lattice vectors inside the LatticeVectors block of .fdf file"""
 
     with open(f"{label}.fdf", 'r') as f:
@@ -74,7 +74,7 @@ def add_vec(label):
         
     return
 
-def add_pos(label):
+def Add_pos(label):
     """Add the atomic positions inside the AtomicCoordinatesAndAtomicSpecies block of .fdf file"""
 
     with open(f"{label}.fdf", 'r') as f:
@@ -113,7 +113,7 @@ def add_pos(label):
 
     return
 
-def add_nums(label, num_atoms, num_elements):
+def Add_nums(label, num_atoms, num_elements):
     """Add the number of atoms and the chemical species quantity"""
 
     with open(f"{label}.fdf", 'r') as f:
@@ -140,7 +140,7 @@ def add_nums(label, num_atoms, num_elements):
 
     return
 
-def check_right_hand(args):
+def Check_right_hand(args):
     """Verify if the arrangement of lattice vectors follow the right hand rule. That necessity stems from phonopy code (https://phonopy.github.io/phonopy/index.html)"""
 
     with open("vec.dat", 'r') as f:

@@ -18,7 +18,7 @@ def K_point(args, path_psml):
 
     return
 
-def get_parser():
+def Get_parser():
     """Gets the calculation settings, provided by the user, saving the information within a parser variable"""
 
     parser = arg.ArgumentParser(prog = "K_Point", formatter_class = arg.RawDescriptionHelpFormatter, description = "Program used to make the k point test", epilog= """Some Examples: """)

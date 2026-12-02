@@ -1,6 +1,15 @@
 import shlex
 import os
-from siesta import create, options as opt, k_point, neb, path_finder as pf, Output_info as oi, chemical
+
+from siesta import create, options as opt
+from siesta import k_point
+from siesta import neb
+from siesta import path_finder as pf
+from siesta import create_pho as pho
+from siesta import obtain_info as oi, chemical
+
+
+#from siesta import sym_finder as sf
 
 path_psml = os.path.join(os.path.dirname(__file__), "siesta", "Siesta_Standart_psml", "Scalar_Relativistic")
 
@@ -20,7 +29,7 @@ if programa == "1":
     escolha = input("\nOption: ").strip()
 
     if escolha == "1":
-        parser = opt.get_parser()
+        parser = opt.Get_parser()
         parser.print_help()
 
         while True:
@@ -46,23 +55,23 @@ if programa == "1":
             if os.path.exists("pos.dat"):
                 os.remove("pos.dat")
 
-            var_num, var_elements = oi.get_XSF(args)
+            var_num, var_elements = oi.Get_XSF(args)
 
             if os.path.exists("vec.dat") and os.path.exists("pos.dat"):
-                oi.check_right_hand(args)
-                oi.add_vec(args.label)
-                oi.add_pos(args.label)
+                oi.Check_right_hand(args)
+                oi.Add_vec(args.label)
+                oi.Add_pos(args.label)
 
             if args.num_atoms or args.elements is None:
-                oi.add_nums(args.label, var_num, var_elements)
+                oi.Add_nums(args.label, var_num, var_elements)
                 chemical.Pos_elements(args)
-                chemical.psml_find(f"{args.label}.fdf", os.getcwd(),path_psml)
+                chemical.Psml_find(f"{args.label}.fdf", os.getcwd(),path_psml)
 
         if args.type == "pho":
-            create.Create_Phonon(args)
+            pho.Create_Phonon(args)
 
     elif escolha == "2":
-        parser = k_point.get_parser()
+        parser = k_point.Get_parser()
         parser.print_help()
 
         while True:
@@ -77,10 +86,10 @@ if programa == "1":
             for key, value in vars(args).items():
                 f.write(f"{key}={value}\n")
 
-        k_point.k_point(args, path_psml)
+        k_point.K_point(args, path_psml)
         
     elif escolha == "3":
-        parser = pf.get_parser()      
+        parser = pf.Get_parser()      
         parser.print_help()
 
         while True:
@@ -91,10 +100,10 @@ if programa == "1":
             except SystemExit:
                 print("\nERROR.")
         
-        pf.run(args)
+        pf.Run(args)
 
     elif escolha == "4":
-        parser = neb.get_parser()        
+        parser = neb.Get_parser()        
         parser.print_help()
 
         while True:
@@ -109,7 +118,7 @@ if programa == "1":
             for key, value in vars(args).items():
                 f.write(f"{key}={value}\n")   
         
-        neb.neb_code(args, path_psml)    
+        neb.Neb_code(args, path_psml)    
 
     else:
         print("Opção inválida.")
