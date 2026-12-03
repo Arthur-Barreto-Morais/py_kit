@@ -18,7 +18,7 @@ def Create(args,dir,path_psml):
         if args.type == "bnd":
 
             args.info = False
-            path_block = pf.run(args)
+            path_block = pf.Run(args)
             f.write(wt.Bands_and_DOS_Info(args, path_block)+"\n"+"\n")
 
         f.write(wt.Theoretical_Info(args)+"\n"+"\n")
