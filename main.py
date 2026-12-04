@@ -24,7 +24,6 @@ if programa == "1":
     print("1 - Create fdf file")
     print("2 - K_point")
     print("3 - path_finder")
-    print("4 - neb_code")
 
     escolha = input("\nOption: ").strip()
 
@@ -101,24 +100,6 @@ if programa == "1":
                 print("\nERROR.")
         
         pf.Run(args)
-
-    elif escolha == "4":
-        parser = neb.Get_parser()        
-        parser.print_help()
-
-        while True:
-            linha = input("\nChoose the arguments: ")
-            try:
-                args = parser.parse_args(shlex.split(linha))
-                break
-            except SystemExit:
-                print("\nERROR.")
-
-        with open("Arguments_neb.txt", 'w') as f:
-            for key, value in vars(args).items():
-                f.write(f"{key} = {value}\n")   
-        
-        neb.Neb_code(args, path_psml)    
 
     else:
         print("Opção inválida.")

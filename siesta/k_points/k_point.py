@@ -14,8 +14,6 @@ def K_point(args, path_psml):
         dir_kp = os.path.join("kp",f"kp_{kp}")
         chemical.Psml_find(fdf_file = args.label + ".fdf", dir = dir_kp, path_psml = path_psml)
     
-    #Run(args)
-
     return
 
 def Get_parser():
@@ -137,29 +135,3 @@ def Kp_block(kp, args):
         raise ValueError(f"Dimensão inválida: {args.dimension!r}")
     
     return block
-
-def Run(args):
-    """ Run the k points calculations with the help of SIESTA code"""
-
-    os.getcwd()
-    
-    for i, kp in enumerate(args.k_points):
-
-        dir_kp = os.path.join("kp",f"kp_{kp}")
-        os.environ["OMP_NUM_THREADS"] = "1"
-        command = ["/usr/bin/mpirun", "-np", str(args.n_proc), "/home/usr/bin/siesta-5.0.0/MPICH2/bin/siesta"]
-        fdf_aux = os.path.join(dir_kp,args.label + ".fdf")
-        out_aux = os.path.join(dir_kp,"log.out")
-            
-        with open(out_aux, 'w') as f_out, open(fdf_aux, 'r') as f_in:
-
-            subprocess.run(
-                command,
-                cwd =dir_kp,
-                stdin =f_in,
-                stdout =f_out,
-                stderr =subprocess.STDOUT,
-                check =True
-                            )        
-    
-    return
