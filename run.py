@@ -48,11 +48,13 @@ if args.type == "pho":
     args.label = "input"
     directory = [d for d in glob.glob("sc*") if os.path.isdir(d)]
 
+    with open ("Arguments_pho.txt", "r") as f:
+        line_1 = f.readlines().split()
+        line_2 = f.readlines().split()
+
     for dir in directory:    
 
         Calculation(dir)
-
-    with open ("Arguments_pho.txt", "r") as f:
 
         pass
 
