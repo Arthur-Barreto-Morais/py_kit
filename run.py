@@ -1,5 +1,5 @@
 import argparse as arg
-from glob import glob
+import glob
 import subprocess
 import os
 
@@ -39,14 +39,27 @@ def Calculation(dir):
     return
 
 if args.type == "opt" or args.type == "bnd" or args.type == "md":
+
     dir = os.getcwd()
     Calculation(dir)
 
 if args.type == "pho":
+
+    args.label = "input"
     directory = [d for d in glob.glob("sc*") if os.path.isdir(d)]
-    print(directory)
+
     for dir in directory:    
+
         Calculation(dir)
 
+    with open ("Arguments_pho.txt", "r") as f:
+
+        pass
+
 if args.type == "kp":
+
+    with open ("Arguments_kp.txt", "r") as f:
+
+        pass
+
     pass

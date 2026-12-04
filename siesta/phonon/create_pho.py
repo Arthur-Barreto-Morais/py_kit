@@ -29,6 +29,10 @@ def Create_Phonon(args):
             
             print("\nERROR.")         
 
+    with open("Arguments_pho.txt", 'w') as f:
+        for key, value in vars(args).items():
+            f.write(f"{key}={value}\n")
+
     Pho_elements(args)
 
     var_num, var_elements = oi.Get_XSF(args)

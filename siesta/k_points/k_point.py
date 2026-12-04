@@ -14,7 +14,7 @@ def K_point(args, path_psml):
         dir_kp = os.path.join("kp",f"kp_{kp}")
         chemical.Psml_find(fdf_file = args.label + ".fdf", dir = dir_kp, path_psml = path_psml)
     
-    Run(args)
+    #Run(args)
 
     return
 
@@ -24,7 +24,7 @@ def Get_parser():
     parser = arg.ArgumentParser(prog = "K_Point", formatter_class = arg.RawDescriptionHelpFormatter, description = "Program used to make the k point test", epilog= """Some Examples: """)
     parser.add_argument("-l", dest = "label", type = str, metavar = "LABEL", required = True, help = "Label of file")
     parser.add_argument("-k", dest = "k_points", nargs ="+", type=int, required = True, metavar = "k_points", help = "k_points values (in order)")
-    parser.add_argument("-n", dest = "n_proc", type = str, required = True, metavar = "N_PROC", help = "Number of Processors")
+    #parser.add_argument("-n", dest = "n_proc", type = str, required = True, metavar = "N_PROC", help = "Number of Processors")
     parser.add_argument("-d", dest = "dimension", type = int , required = False, metavar = "DIMENSION", default = 2, choices = [2, 3], help = "Dimension - 2 = 2D or 3 = 3D - Default (2)")
 
     return parser
