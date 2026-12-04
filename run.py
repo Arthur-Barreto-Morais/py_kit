@@ -47,6 +47,9 @@ if args.type == "opt" or args.type == "bnd" or args.type == "md":
 
 def Pos_Pho():
 
+    print("Iniciando Pos_Pho()", flush=True)
+    print("Diretório atual:", os.getcwd(), flush=True)
+    
     with open ("Arguments_pho.txt", "r") as f:
 
         args.dimension = int(f.readline().split()[-1])
