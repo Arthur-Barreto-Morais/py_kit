@@ -100,7 +100,7 @@ def Pos_Pho():
 
     command = ["phonopy-bandplot", "band.yaml", "-o", f"{args.label}_band.pdf"]
     subprocess.run(command, capture_output=True, text=True)
-    
+
     return
 
 
@@ -121,7 +121,13 @@ if args.type == "pho":
 if args.type == "kp":
 
     with open ("Arguments_kp.txt", "r") as f:
+        f.readline()
+        args.k_points = f.readline().split("[")[1].split("]")[0].split(",")
+        args.k_points = [int(x.strip()) for x in args.k_points]
 
-        pass
+    for i, kp in enumerate(args.k_points):
 
-    pass
+        dir = os.path.join("kp",f"kp_{kp}")
+
+        Calculation(dir)
+
