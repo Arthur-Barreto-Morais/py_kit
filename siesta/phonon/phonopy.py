@@ -10,8 +10,8 @@ def Phonopy(args, ph_args):
 
     Create_input(args, ph_args)
     Create_dir()
-    Create_Siesta(ph_args)
-    Pos_run(args,ph_args)
+    Create_Siesta()
+    #Pos_run(args,ph_args)
     return
 
 def Get_parser():
@@ -19,7 +19,7 @@ def Get_parser():
     parser = arg.ArgumentParser(prog = "PhonoPy", formatter_class = arg.RawDescriptionHelpFormatter, description = "Program used to choose PhonoPy Configurations", epilog= """Some Examples: """)
     parser.add_argument("-d", dest = "dimension", type = int , required = True, metavar = "DIMENSION", default = 2, choices = [2, 3], help = "Dimension - 2 = 2D or 3 = 3D - Default (2)")
     parser.add_argument("-r", dest = "replication", type = int , required = True, metavar = "REPETITION", choices = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20], help = "Quantity of Replication of Unit Cell")
-    parser.add_argument("-n", dest = "n_proc", type = int , required = False, metavar = "NUMBER_OF_PROCESSES", default = 16, help = "Number of processes to use - Default (16)")
+    #parser.add_argument("-n", dest = "n_proc", type = int , required = False, metavar = "NUMBER_OF_PROCESSES", default = 16, help = "Number of processes to use - Default (16)")
 
     return parser
 
@@ -60,7 +60,7 @@ def Create_dir():
 
     return
 
-def Create_Siesta(ph_args):
+def Create_Siesta():
 
     directory = [d for d in glob.glob("sc*") if os.path.isdir(d)]
     print(directory)
@@ -78,14 +78,14 @@ def Create_Siesta(ph_args):
 
             f.write(info)
 
-        command_run = ["/usr/bin/mpirun", "-np", str(ph_args.n_proc), "/home/usr/bin/siesta-5.0.0/MPICH2/bin/siesta"]
-        os.environ["OMP_NUM_THREADS"] = "1"
-        fdf_aux = os.path.join(dir,"input.fdf")
-        out_aux = os.path.join(dir,"log.out")
+#        command_run = ["/usr/bin/mpirun", "-np", str(ph_args.n_proc), "/home/usr/bin/siesta-5.0.0/MPICH2/bin/siesta"]
+#        os.environ["OMP_NUM_THREADS"] = "1"
+#        fdf_aux = os.path.join(dir,"input.fdf")
+#        out_aux = os.path.join(dir,"log.out")
         
-        with open(out_aux, 'w') as f_out, open(fdf_aux, 'r') as f_in:
+#        with open(out_aux, 'w') as f_out, open(fdf_aux, 'r') as f_in:
 
-            subprocess.run(command_run, cwd =dir, stdin =f_in, stdout =f_out, stderr =subprocess.STDOUT, check =True)
+#            subprocess.run(command_run, cwd =dir, stdin =f_in, stdout =f_out, stderr =subprocess.STDOUT, check =True)
     
     return
 
