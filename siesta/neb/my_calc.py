@@ -83,7 +83,7 @@ class Siesta(Calculator):
         return
     
     def get_variables(self):
-        out_aux = os.path.join(self.image_dir,self.label_name + ".out")
+        out_aux = os.path.join(self.image_dir,"log.out")
 
         Energy = None
 
