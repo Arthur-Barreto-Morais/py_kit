@@ -49,7 +49,7 @@ def Pos_Pho():
 
     print("Iniciando Pos_Pho()", flush=True)
     print("Diretório atual:", os.getcwd(), flush=True)
-    
+
     with open ("Arguments_pho.txt", "r") as f:
 
         args.dimension = int(f.readline().split()[-1])
@@ -151,13 +151,16 @@ def Pos_Pho():
 
 if args.type == "pho":
 
+    aux = args.label
     args.label = "input"
     directory = [d for d in glob.glob("sc*") if os.path.isdir(d)]
 
     for dir in directory:    
 
         Calculation(dir)
-
+    
+    args.label = aux
+    
     Pos_Pho()
 
 if args.type == "kp":
