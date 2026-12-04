@@ -89,63 +89,18 @@ def Pos_Pho():
         f.write(f"BAND_POINTS = 200 \n")
         f.write(f"BAND_LABELS = {labels} \n")
 
-    # Verifica os arquivos necessários
-    if not os.path.exists("phonopy_disp.yaml"):
-        raise FileNotFoundError("phonopy_disp.yaml não encontrado!")
+    command = ["phonopy-init", "--siesta", "-f", *sorted(glob.glob("sc_*/input.FA"))]
+    subprocess.run(command, check=True)
 
-    files = sorted(glob.glob("sc_*/input.FA"))
-
-    if not files:
-        raise FileNotFoundError("Nenhum arquivo sc_*/input.FA encontrado!")
-
-    # Reúne as forças e gera FORCE_SETS
-    command = ["phonopy-init", "--siesta", "-f", *files]
-
-    result = subprocess.run(command, capture_output=True, text=True)
-
-    print("PHONOPY-INIT:")
-    print(result.stdout)
-    print(result.stderr)
-
-    if result.returncode != 0:
-        raise RuntimeError("Falha na geração de FORCE_SETS!")
-
-    if not os.path.exists("FORCE_SETS"):
-        raise FileNotFoundError("FORCE_SETS não foi gerado!")
-
-    # Calcula a dispersão de fônons
     command = ["phonopy", "-p", "-s", "--config", "band.conf"]
+    subprocess.run(command, check=True)
 
-    result = subprocess.run(command, capture_output=True, text=True)
+    command = ["phonopy-bandplot", "band.yaml"]
+    subprocess.run(command, capture_output=True, text=True)
 
-    print("PHONOPY:")
-    print(result.stdout)
-    print(result.stderr)
-
-    if result.returncode != 0:
-        raise RuntimeError("Falha no cálculo da dispersão!")
-
-    if not os.path.exists("band.yaml"):
-        raise FileNotFoundError("band.yaml não foi gerado!")
-
-    # Gera o PDF
-    command = [
-        "phonopy-bandplot",
-        "band.yaml",
-        "-o",
-        f"{args.label}_band.pdf"
-    ]
-
-    result = subprocess.run(command, capture_output=True, text=True)
-
-    print(result.stdout)
-    print(result.stderr)
-
-    if result.returncode != 0:
-        raise RuntimeError("Falha na geração do PDF!")
-
-    print("Dispersão de fônons calculada com sucesso!")
-
+    command = ["phonopy-bandplot", "band.yaml", "-o", f"{args.label}_band.pdf"]
+    subprocess.run(command, capture_output=True, text=True)
+    
     return
 
 
