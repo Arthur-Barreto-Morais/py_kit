@@ -5,7 +5,6 @@ from ase.io import read as ase_read, write as ase_write
 from ase.mep import NEB, DyNEB
 from ase.optimize import BFGS
 
-from py_kit.run import Siesta_path
 from siesta.tools  import chemical
 from . import my_calc
 
