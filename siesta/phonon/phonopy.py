@@ -11,7 +11,7 @@ def Phonopy(args, ph_args):
     Create_input(args, ph_args)
     Create_dir()
     Create_Siesta()
-
+    #Pos_run(args,ph_args)
     return
 
 def Get_parser():

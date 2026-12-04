@@ -49,8 +49,8 @@ def Pos_Pho():
 
     with open ("Arguments_pho.txt", "r") as f:
 
-        args.dimension = f.readline().split()[-1]
-        args.replication = f.readline().split()[-1]
+        args.dimension = int(f.readline().split()[-1])
+        args.replication = int(f.readline().split()[-1])
 
     args.info = False
     aux = args.label
