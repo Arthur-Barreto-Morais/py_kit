@@ -4,8 +4,6 @@ import glob
 import os
 import shutil
 
-from siesta.path_finder import path_finder as pf
-
 def Phonopy(args, ph_args):
 
     Create_input(args, ph_args)
