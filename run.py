@@ -21,7 +21,7 @@ def Get_parser():
 
     parser.add_argument("-l", dest = "label", type = str, metavar = "LABEL", required = True, help = "Label of file")
     parser.add_argument("-n", dest = "n_proc", type = int, required = False, default = 16, metavar = "N_PROC", help = "Number of Processors - (Default: 16)")
-    parser.add_argument("-t", dest = "type", type = str, required = True, metavar = "TYPE", choices = ["opt","bnd","pho","dm","neb","kp"], help = "Types of calculation [opt, bnd, pho (phonons), dm (dynamic), neb, kp (k-points)]")
+    parser.add_argument("-t", dest = "type", type = str, required = True, metavar = "TYPE", choices = ["opt","bnd","pho","dm","kp"], help = "Types of calculation [opt, bnd, pho (phonons), dm (dynamic)]")
     
     return parser
 
