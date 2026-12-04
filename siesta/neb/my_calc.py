@@ -16,7 +16,7 @@ class Siesta(Calculator):
 
         return
     
-    def Calculate(self, atoms = None, properties = ['energy'], system_changes = all_changes):
+    def calculate(self, atoms = None, properties = ['energy'], system_changes = all_changes):
         Calculator.calculate(self,atoms, properties, system_changes)
 
         self.create(atoms)
@@ -31,7 +31,7 @@ class Siesta(Calculator):
         return
     
     #Auxiliary Functions        
-    def Create(self, atoms):
+    def create(self, atoms):
         fdf_aux = os.path.join(self.image_dir,self.label_name + ".fdf")
 
         new_pos = ''
@@ -64,7 +64,7 @@ class Siesta(Calculator):
         
         return
     
-    def Account_run(self):
+    def account_run(self):
         os.environ["OMP_NUM_THREADS"] = "1"
 
         fdf_aux = os.path.join(self.image_dir,self.label_name + ".fdf")
@@ -82,7 +82,7 @@ class Siesta(Calculator):
         
         return
     
-    def Get_variables(self):
+    def get_variables(self):
         out_aux = os.path.join(self.image_dir,self.label_name + ".out")
 
         Energy = None
