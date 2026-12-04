@@ -43,7 +43,7 @@ if programa == "1":
 
         with open("Arguments.txt", 'w') as f:
             for key, value in vars(args).items():
-                f.write(f"{key}={value}\n")
+                f.write(f"{key} = {value}\n")
         
         create.Create(args,os.getcwd(),path_psml)
 
@@ -84,7 +84,7 @@ if programa == "1":
 
         with open("Arguments_kp.txt", 'w') as f:
             for key, value in vars(args).items():
-                f.write(f"{key}={value}\n")
+                f.write(f"{key} = {value}\n")
 
         k_point.K_point(args, path_psml)
         
@@ -116,7 +116,7 @@ if programa == "1":
 
         with open("Arguments_neb.txt", 'w') as f:
             for key, value in vars(args).items():
-                f.write(f"{key}={value}\n")   
+                f.write(f"{key} = {value}\n")   
         
         neb.Neb_code(args, path_psml)    
 
