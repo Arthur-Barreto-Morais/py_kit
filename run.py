@@ -5,6 +5,8 @@ import os
 
 from siesta.path_finder import path_finder as pf
 
+Siesta_path = "/home/usr/bin/siesta-5.0.0/MPICH2/bin/siesta"
+
 def Get_parser():
     """Gets the calculation settings, provided by the user, saving the information within a parser variable"""
 
@@ -29,7 +31,7 @@ args = parser.parse_args()
 def Calculation(dir):
     """Calculates the SIESTA code"""
 
-    command_run = ["/usr/bin/mpirun", "-np", str(args.n_proc), "/home/usr/bin/siesta-5.0.0/MPICH2/bin/siesta"]
+    command_run = ["/usr/bin/mpirun", "-np", str(args.n_proc), Siesta_path]
     os.environ["OMP_NUM_THREADS"] = "1"
     fdf_aux = os.path.join(dir,f"{args.label}.fdf")
     out_aux = os.path.join(dir,"log.out")

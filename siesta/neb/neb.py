@@ -5,10 +5,11 @@ from ase.io import read as ase_read, write as ase_write
 from ase.mep import NEB, DyNEB
 from ase.optimize import BFGS
 
+from py_kit.run import Siesta_path
 from siesta.tools  import chemical
 from . import my_calc
 
-def Neb_code(args, path_psml):
+def Neb_code(args, path_psml, Siesta_path):
 
     Images, neb_file = Create_Images(args)
 
@@ -17,15 +18,15 @@ def Neb_code(args, path_psml):
     for i in range(args.num_images):
         chemical.Psml_find(fdf_file=args.label + ".fdf", dir=os.path.join("neb", f"image_{i}"), path_psml=path_psml)
 
-    Images = Run_calc(args, Images)
+    Images = Run_calc(args, Images, Siesta_path)
 
     Images = Neb_run(Images, neb_file)
 
-    Dy_Images = Dy_run(args, Images)
+    Dy_Images = Dy_run(args, Images, Siesta_path)
 
     if args.CI_NEB:
-        CI_run(args, Dy_Images)
-    
+        CI_run(args, Dy_Images, Siesta_path)
+
     return
 
 def Get_parser():
@@ -118,8 +119,8 @@ def File_adjust(fdf_file, dir_neb):
     
     return
 
-def Run_calc(args, Images):
-    command_run = ["/usr/bin/mpirun", "-np", str(args.n_proc), "/home/usr/bin/siesta-5.0.0/MPICH2/bin/siesta"]
+def Run_calc(args, Images, Siesta_path):
+    command_run = ["/usr/bin/mpirun", "-np", str(args.n_proc), Siesta_path]
     for i,image in enumerate(Images):
         dir_neb = os.path.join("neb",f'image_{i}')
 
@@ -140,13 +141,13 @@ def Neb_run(Images, neb_file):
     
     return Images
 
-def Dy_run(args, Images):
+def Dy_run(args, Images, Siesta_path):
     Dy_Images = [image.copy() for image in Images]
 
     for i, image in enumerate(Dy_Images):
         dir_neb = os.path.join("neb",f'image_{i}')
 
-        command_run = ["/usr/bin/mpirun", "-np", str(args.n_proc), "/home/usr/bin/siesta-5.0.0/MPICH2/bin/siesta"]
+        command_run = ["/usr/bin/mpirun", "-np", str(args.n_proc), Siesta_path]
 
         image.calc = my_calc.Siesta(image_dir = dir_neb, label_name = args.label , species = chemical.Obtain(os.path.join(dir_neb,args.label + ".fdf")), command = command_run)
 
@@ -164,13 +165,13 @@ def Dy_run(args, Images):
 
     return Dy_Images
 
-def CI_run(args, Dy_Images):
+def CI_run(args, Dy_Images, Siesta_path):
     CI_Images = [image.copy() for image in Dy_Images]
 
     for i, image in enumerate(CI_Images):
         dir_neb = os.path.join("neb",f'image_{i}')
 
-        command_run = ["/usr/bin/mpirun", "-np", str(args.n_proc), "/home/usr/bin/siesta-5.0.0/MPICH2/bin/siesta"]
+        command_run = ["/usr/bin/mpirun", "-np", str(args.n_proc), Siesta_path]
             
         image.calc = my_calc.Siesta(image_dir = dir_neb, label_name = args.label , species = chemical.Obtain(os.path.join(dir_neb,args.label + ".fdf")), command = command_run)
 
