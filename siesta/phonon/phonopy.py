@@ -11,7 +11,7 @@ def Phonopy(args, ph_args):
     Create_input(args, ph_args)
     Create_dir()
     Create_Siesta()
-    #Pos_run(args,ph_args)
+
     return
 
 def Get_parser():
@@ -77,64 +77,6 @@ def Create_Siesta():
         with open(os.path.join(dir,"input.fdf"), 'w') as f:
 
             f.write(info)
-
-#        command_run = ["/usr/bin/mpirun", "-np", str(ph_args.n_proc), "/home/usr/bin/siesta-5.0.0/MPICH2/bin/siesta"]
-#        os.environ["OMP_NUM_THREADS"] = "1"
-#        fdf_aux = os.path.join(dir,"input.fdf")
-#        out_aux = os.path.join(dir,"log.out")
-        
-#        with open(out_aux, 'w') as f_out, open(fdf_aux, 'r') as f_in:
-
-#            subprocess.run(command_run, cwd =dir, stdin =f_in, stdout =f_out, stderr =subprocess.STDOUT, check =True)
     
     return
 
-def Pos_run(args,ph_args):
-
-    args.info = False
-    aux = args.label
-    args.label = args.label + "_sym"
-    bands_block = pf.Run(args)
-    args.label = aux
-    lines = bands_block.strip().split("\n")
-
-    bands_v = []
-    labels_v = []
-
-    for line in lines:
-
-        line = line.split()
-        bands_v.append([float(x) for x in line[1:4]])
-        labels_v.append(line[4])
-
-    bands = " ".join(str(x) for row in bands_v for x in row)
-    labels = " ".join(labels_v)
-
-    with open("band.conf", 'w') as f:
-
-        if ph_args.dimension == 2: 
-
-            f.write(f"DIM = {ph_args.replication} {ph_args.replication} 1 \n")
-
-        if ph_args.dimension == 3: 
-
-            f.write(f"DIM = {ph_args.replication} {ph_args.replication} {ph_args.replication} \n")
-
-        f.write("PRIMITIVE_AXES = P \n")
-        f.write(f"BAND = {bands} \n")
-        f.write(f"BAND_POINTS = 200 \n")
-        f.write(f"BAND_LABELS = {labels} \n")
-
-    command = ["phonopy-init", "--siesta", "-f", *sorted(glob.glob("sc_*/input.FA"))]
-    subprocess.run(command, check=True)
-
-    command = ["phonopy", "-p", "-s", "--config", "band.conf"]
-    subprocess.run(command, check=True)
-
-    command = ["phonopy-bandplot", "band.yaml"]
-    subprocess.run(command, capture_output=True, text=True)
-
-    command = ["phonopy-bandplot", "band.yaml", "-o", f"{args.label}_band.pdf"]
-    subprocess.run(command, capture_output=True, text=True)
-
-    return

@@ -3,6 +3,8 @@ import glob
 import subprocess
 import os
 
+from siesta.path_finder import path_finder as pf
+
 def Get_parser():
     """Gets the calculation settings, provided by the user, saving the information within a parser variable"""
 
@@ -43,20 +45,72 @@ if args.type == "opt" or args.type == "bnd" or args.type == "md":
     dir = os.getcwd()
     Calculation(dir)
 
+def Pos_Pho():
+
+    with open ("Arguments_pho.txt", "r") as f:
+
+        args.dimension = f.readline().split()[-1]
+        args.replication = f.readline().split()[-1]
+
+    args.info = False
+    aux = args.label
+    args.label = args.label + "_sym"
+    bands_block = pf.Run(args)
+    args.label = aux
+    lines = bands_block.strip().split("\n")
+
+    bands_v = []
+    labels_v = []
+
+    for line in lines:
+
+        line = line.split()
+        bands_v.append([float(x) for x in line[1:4]])
+        labels_v.append(line[4])
+
+    bands = " ".join(str(x) for row in bands_v for x in row)
+    labels = " ".join(labels_v)
+
+    with open("band.conf", 'w') as f:
+
+        if args.dimension == 2: 
+
+            f.write(f"DIM = {args.replication} {args.replication} 1 \n")
+
+        if args.dimension == 3: 
+
+            f.write(f"DIM = {args.replication} {args.replication} {args.replication} \n")
+
+        f.write("PRIMITIVE_AXES = P \n")
+        f.write(f"BAND = {bands} \n")
+        f.write(f"BAND_POINTS = 200 \n")
+        f.write(f"BAND_LABELS = {labels} \n")
+
+    command = ["phonopy-init", "--siesta", "-f", *sorted(glob.glob("sc_*/input.FA"))]
+    subprocess.run(command, check=True)
+
+    command = ["phonopy", "-p", "-s", "--config", "band.conf"]
+    subprocess.run(command, check=True)
+
+    command = ["phonopy-bandplot", "band.yaml"]
+    subprocess.run(command, capture_output=True, text=True)
+
+    command = ["phonopy-bandplot", "band.yaml", "-o", f"{args.label}_band.pdf"]
+    subprocess.run(command, capture_output=True, text=True)
+
+    return
+
+
 if args.type == "pho":
 
     args.label = "input"
     directory = [d for d in glob.glob("sc*") if os.path.isdir(d)]
 
-    with open ("Arguments_pho.txt", "r") as f:
-        line_1 = f.readlines().split()
-        line_2 = f.readlines().split()
-
     for dir in directory:    
 
         Calculation(dir)
 
-        pass
+    Pos_Pho()
 
 if args.type == "kp":
 
