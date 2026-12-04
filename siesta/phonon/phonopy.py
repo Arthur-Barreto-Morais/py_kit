@@ -11,7 +11,6 @@ def Phonopy(args, ph_args):
     Create_input(args, ph_args)
     Create_dir()
     Create_Siesta()
-    #Pos_run(args,ph_args)
     return
 
 def Get_parser():
@@ -19,7 +18,6 @@ def Get_parser():
     parser = arg.ArgumentParser(prog = "PhonoPy", formatter_class = arg.RawDescriptionHelpFormatter, description = "Program used to choose PhonoPy Configurations", epilog= """Some Examples: """)
     parser.add_argument("-d", dest = "dimension", type = int , required = True, metavar = "DIMENSION", default = 2, choices = [2, 3], help = "Dimension - 2 = 2D or 3 = 3D - Default (2)")
     parser.add_argument("-r", dest = "replication", type = int , required = True, metavar = "REPETITION", choices = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20], help = "Quantity of Replication of Unit Cell")
-    #parser.add_argument("-n", dest = "n_proc", type = int , required = False, metavar = "NUMBER_OF_PROCESSES", default = 16, help = "Number of processes to use - Default (16)")
 
     return parser
 
