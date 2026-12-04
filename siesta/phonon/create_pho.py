@@ -30,7 +30,7 @@ def Create_Phonon(args):
             print("\nERROR.")         
 
     with open("Arguments_pho.txt", 'w') as f:
-        for key, value in vars(args).items():
+        for key, value in vars(ph_args).items():
             f.write(f"{key} = {value}\n")
 
     Pho_elements(args)
