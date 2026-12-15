@@ -1,3 +1,6 @@
+<img width="4371" height="2693" alt="Fluxogram_Code" src="https://github.com/user-attachments/assets/f9a5a1c9-8a19-42f3-8c2e-a419c0058987" />
+
+
 # py_kit
 
 Conjunto de ferramentas em Python para automatizar o fluxo de trabalho de cálculos de primeiros princípios com o código **[SIESTA](https://siesta-project.org/siesta/)**, com foco em sistemas **2D** (monocamadas com vácuo), mas com suporte também a sistemas 3D.
