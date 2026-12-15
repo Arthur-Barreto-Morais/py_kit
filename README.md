@@ -75,7 +75,6 @@ cd py_kit
 conda create -n py_kit python=3.11
 conda activate py_kit
 conda install -c conda-forge ase numpy spglib periodictable
-pip install phonopy   # apenas para fônons
 ```
 
 Sempre ative o ambiente antes de usar o kit:
