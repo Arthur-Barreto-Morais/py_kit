@@ -1,4 +1,4 @@
-# FLuxograma
+# Fluxograma
 <img width="4371" height="2693" alt="Fluxogram_Code" src="https://github.com/user-attachments/assets/f9a5a1c9-8a19-42f3-8c2e-a419c0058987" />
 
 
