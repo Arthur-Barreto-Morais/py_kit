@@ -11,10 +11,10 @@ O kit cobre desde a criação do arquivo `.fdf` a partir de uma estrutura `.XSF`
 | **Criação de `.fdf`** | Gera o arquivo de entrada do SIESTA (otimização, bandas/DOS, fônons ou dinâmica molecular) a partir de um `.XSF`, preenchendo vetores de rede, posições, espécies químicas e pseudopotenciais `.psml`. |
 | **Teste de k-points** | Cria uma pasta por valor de k-points (`kp/kp_N`) já com o `.fdf` ajustado, pronta para rodar. |
 | **Path finder** | Obtém o caminho de alta simetria (via ASE) e escreve o bloco `BandLines`. Detecta automaticamente se a célula é 2D ou 3D. |
-| **Fônons** | Prepara os cálculos de supercélulas deslocadas com o Phonopy, roda no SIESTA e gera a estrutura de bandas de fônons. |
+| **Phonons** | Prepara os cálculos de supercélulas deslocadas com o Phonopy, roda no SIESTA e gera a estrutura de bandas de fônons. |
 | **NEB / CI-NEB** | Calcula caminhos de energia mínima (NEB → DyNEB → CI-NEB opcional) usando ASE com um calculador SIESTA próprio. |
 | **Simetria** | Determina grupo espacial e grupo pontual a partir de um `.XV` (ASE + spglib), para estruturas 2D e 3D. |
-| **Runner** | Executa os cálculos com `mpirun` para cada tipo de cálculo. |
+| **Run** | Executa os cálculos com `mpirun` para cada tipo de cálculo. |
 
 ## Estrutura do repositório
 
