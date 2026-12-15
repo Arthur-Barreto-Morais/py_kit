@@ -52,6 +52,36 @@ git clone https://github.com/Arthur-Barreto-Morais/py_kit.git
 cd py_kit
 pip install ase numpy spglib periodictable phonopy
 ```
+## Instalação com Miniconda
+
+Baixe e instale o [Miniconda](https://docs.anaconda.com/miniconda/) (Linux):
+
+```bash
+wget https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-x86_64.sh
+bash Miniconda3-latest-Linux-x86_64.sh
+```
+
+Aceite a licença, mantenha o diretório padrão e responda `yes` ao `conda init`. Feche e reabra o terminal.
+
+Clone o repositório e crie o ambiente:
+
+```bash
+git clone https://github.com/Arthur-Barreto-Morais/py_kit.git
+cd py_kit
+conda create -n py_kit python=3.11
+conda activate py_kit
+conda install -c conda-forge ase numpy spglib periodictable
+pip install phonopy   # apenas para fônons
+```
+
+Sempre ative o ambiente antes de usar o kit:
+
+```bash
+conda activate py_kit
+python main.py
+```
+
+> O SIESTA e o MPI (`mpirun`) são instalados à parte.
 
 ## Configuração
 
