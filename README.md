@@ -1,12 +1,12 @@
-# Fluxograma
-<img width="4371" height="2693" alt="Fluxogram_Code" src="https://github.com/user-attachments/assets/f9a5a1c9-8a19-42f3-8c2e-a419c0058987" />
-
-
 # py_kit
 
 Conjunto de ferramentas em Python para automatizar o fluxo de trabalho de cálculos de primeiros princípios com o código **[SIESTA](https://siesta-project.org/siesta/)**, com foco em sistemas **2D** (monocamadas com vácuo), mas com suporte também a sistemas 3D.
 
 O kit cobre desde a criação do arquivo `.fdf` a partir de uma estrutura `.XSF` até o pós-processamento de fônons e o cálculo de barreiras de energia com NEB.
+
+## Fluxograma
+<img width="4371" height="2693" alt="Fluxogram_Code" src="https://github.com/user-attachments/assets/f9a5a1c9-8a19-42f3-8c2e-a419c0058987" />
+
 
 ## Funcionalidades
 
