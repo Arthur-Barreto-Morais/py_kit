@@ -23,7 +23,7 @@ def Get_parser():
     parser.add_argument("-l", dest = "label", type = str, metavar = "LABEL", required = True, help = "Label of file")
     parser.add_argument("-k", dest = "k_points", nargs ="+", type=int, required = True, metavar = "k_points", help = "k_points values (in order)")
     parser.add_argument("-d", dest = "dimension", type = int , required = False, metavar = "DIMENSION", default = 2, choices = [2, 3], help = "Dimension - 2 = 2D or 3 = 3D - Default (2)")
-
+    parser.add_argument("-m", dest = "move", required = False, action = "store_true", help = "Enable movement of atoms and unit cell during the k points calculations - Default (False)")
     return parser
 
 def Create_dir(args):
