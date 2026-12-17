@@ -99,7 +99,13 @@ def File_adjust(dir,args, kp):
             in_block = False
             new_lines.append(info)
             continue
+        
+        if args.move == True and "MD.VariableCell" in info and "MD.Steps" in info:
 
+            new_lines.append("MD.VariableCell True")
+            new_lines.append("MD.Steps 500")    
+            continue
+            
         if not in_block:
         
             new_lines.append(info)
