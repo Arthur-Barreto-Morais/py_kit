@@ -67,14 +67,22 @@ def File_adjust(dir,args, kp):
     for info in line:
 
         if "MD.VariableCell" in info:
-        
-            new_lines.append("MD.VariableCell False")
-            continue
+
+            if args.move == False:
+                new_lines.append("MD.VariableCell False")
+                continue
+            else:   
+                new_lines.append("MD.VariableCell True")
+                continue
         
         if "MD.Steps" in info:
-        
-            new_lines.append("MD.Steps 0")
-            continue
+
+            if args.move == False:
+                new_lines.append("MD.Steps 0")
+                continue
+            else:   
+                new_lines.append("MD.Steps 500")
+                continue
 
         if "MD.UseSaveXV" in info:
         
@@ -98,12 +106,6 @@ def File_adjust(dir,args, kp):
         
             in_block = False
             new_lines.append(info)
-            continue
-        
-        if args.move == True and "MD.VariableCell" in info and "MD.Steps" in info:
-
-            new_lines.append("MD.VariableCell True")
-            new_lines.append("MD.Steps 500")    
             continue
             
         if not in_block:
